@@ -1,0 +1,484 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+  Design System: Decision Dashboard
+  Estetika: Notion-like pastel, minimalist, clean
+  Palette: Mint + Lavender dengan aksen warm
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Background & Foreground */
+    --background: 0 0% 99%;
+    --foreground: 220 20% 15%;
+
+    /* Card & Popover */
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 15%;
+
+    /* Primary: Deep Mint */
+    --primary: 168 45% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary: Soft Lavender */
+    --secondary: 260 30% 95%;
+    --secondary-foreground: 260 20% 35%;
+
+    /* Muted: Light gray dengan hint lavender */
+    --muted: 240 10% 96%;
+    --muted-foreground: 220 10% 50%;
+
+    /* Accent: Warm Peach */
+    --accent: 25 80% 92%;
+    --accent-foreground: 25 60% 35%;
+
+    /* Destructive */
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success: Fresh Mint */
+    --success: 160 55% 45%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning: Warm Amber */
+    --warning: 40 90% 55%;
+    --warning-foreground: 40 90% 15%;
+
+    /* Info: Calm Sky */
+    --info: 200 70% 55%;
+    --info-foreground: 0 0% 100%;
+
+    /* Borders & Inputs */
+    --border: 220 15% 90%;
+    --input: 220 15% 90%;
+    --ring: 168 45% 42%;
+
+    /* Radius */
+    --radius: 0.5rem;
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 220 15% 35%;
+    --sidebar-primary: 168 45% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 168 30% 94%;
+    --sidebar-accent-foreground: 168 45% 30%;
+    --sidebar-border: 220 15% 92%;
+    --sidebar-ring: 168 45% 42%;
+
+    /* Chart Colors - Pastel palette */
+    --chart-1: 168 45% 55%;
+    --chart-2: 260 40% 65%;
+    --chart-3: 25 70% 65%;
+    --chart-4: 200 60% 60%;
+    --chart-5: 340 50% 65%;
+    --chart-6: 120 40% 55%;
+
+    /* Pastel gradients */
+    --gradient-mint: linear-gradient(135deg, hsl(168 45% 92%) 0%, hsl(168 30% 96%) 100%);
+    --gradient-lavender: linear-gradient(135deg, hsl(260 30% 94%) 0%, hsl(260 20% 97%) 100%);
+    --gradient-peach: linear-gradient(135deg, hsl(25 80% 94%) 0%, hsl(25 60% 97%) 100%);
+    --gradient-sky: linear-gradient(135deg, hsl(200 60% 94%) 0%, hsl(200 40% 97%) 100%);
+
+    /* Shadow */
+    --shadow-sm: 0 1px 2px 0 hsl(220 15% 50% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(220 15% 50% / 0.08), 0 2px 4px -1px hsl(220 15% 50% / 0.04);
+    --shadow-lg: 0 10px 15px -3px hsl(220 15% 50% / 0.08), 0 4px 6px -2px hsl(220 15% 50% / 0.04);
+  }
+
+  .dark {
+    --background: 220 20% 10%;
+    --foreground: 220 10% 95%;
+
+    --card: 220 20% 12%;
+    --card-foreground: 220 10% 95%;
+    --popover: 220 20% 12%;
+    --popover-foreground: 220 10% 95%;
+
+    --primary: 168 50% 50%;
+    --primary-foreground: 220 20% 10%;
+
+    --secondary: 260 20% 20%;
+    --secondary-foreground: 260 20% 85%;
+
+    --muted: 220 15% 18%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 25 40% 25%;
+    --accent-foreground: 25 60% 85%;
+
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 160 50% 40%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 40 70% 45%;
+    --warning-foreground: 40 90% 95%;
+
+    --info: 200 60% 45%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 20%;
+    --ring: 168 50% 50%;
+
+    --sidebar-background: 220 20% 8%;
+    --sidebar-foreground: 220 10% 80%;
+    --sidebar-primary: 168 50% 50%;
+    --sidebar-primary-foreground: 220 20% 10%;
+    --sidebar-accent: 168 30% 18%;
+    --sidebar-accent-foreground: 168 40% 80%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 168 50% 50%;
+
+    --chart-1: 168 50% 50%;
+    --chart-2: 260 45% 60%;
+    --chart-3: 25 65% 55%;
+    --chart-4: 200 55% 55%;
+    --chart-5: 340 45% 55%;
+    --chart-6: 120 35% 50%;
+
+    --gradient-mint: linear-gradient(135deg, hsl(168 30% 18%) 0%, hsl(168 25% 14%) 100%);
+    --gradient-lavender: linear-gradient(135deg, hsl(260 25% 18%) 0%, hsl(260 20% 14%) 100%);
+    --gradient-peach: linear-gradient(135deg, hsl(25 40% 18%) 0%, hsl(25 30% 14%) 100%);
+    --gradient-sky: linear-gradient(135deg, hsl(200 40% 18%) 0%, hsl(200 30% 14%) 100%);
+
+    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.2);
+    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.3), 0 2px 4px -1px hsl(0 0% 0% / 0.2);
+    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.3), 0 4px 6px -2px hsl(0 0% 0% / 0.2);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+    overscroll-behavior-x: none;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    min-height: 100dvh; /* Dynamic viewport height for mobile browsers */
+    /* Safe area support for notched devices - applied via padding utilities */
+  }
+
+  #root {
+    width: 100%;
+    max-width: 100vw;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Prevent media (charts/svgs/tables) from pushing layout wider than viewport */
+  img,
+  svg,
+  canvas,
+  video,
+  iframe,
+  table {
+    max-width: 100%;
+  }
+
+  /* Recharts sometimes sets inline widths; clamp to container */
+  .recharts-responsive-container,
+  .recharts-wrapper {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  
+  .recharts-surface {
+    max-width: 100% !important;
+  }
+
+  /* Prevent text from causing overflow */
+  h1, h2, h3, h4, h5, h6, p, span, a, li {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    word-break: break-word;
+    hyphens: auto;
+  }
+
+  /* Force containers to respect boundaries */
+  .min-w-0-force {
+    min-width: 0 !important;
+  }
+
+  /* ========================================
+   * Safe Area & Keyboard Utilities
+   * ======================================== */
+   
+  /* Safe area padding utilities */
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  .safe-area-left {
+    padding-left: env(safe-area-inset-left);
+  }
+  
+  .safe-area-right {
+    padding-right: env(safe-area-inset-right);
+  }
+
+  .safe-area-x {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  .safe-area-y {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .safe-area-all {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+  /* Safe area margin utilities (for fixed elements) */
+  .safe-mt {
+    margin-top: env(safe-area-inset-top);
+  }
+  
+  .safe-mb {
+    margin-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Keyboard-aware padding (for iOS virtual keyboard) */
+  @supports (padding-bottom: env(keyboard-inset-height, 0)) {
+    .keyboard-aware-bottom {
+      padding-bottom: calc(env(safe-area-inset-bottom) + env(keyboard-inset-height, 0px));
+    }
+  }
+
+  /* Scrollbar custom styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted/30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/20 rounded-full hover:bg-muted-foreground/30 transition-colors;
+  }
+
+  /* ========================================
+   * Landscape Mode Adjustments
+   * ======================================== */
+  @media (orientation: landscape) and (max-height: 500px) {
+    .landscape-compact {
+      @apply py-1;
+    }
+    
+    .landscape-hide {
+      @apply hidden;
+    }
+    
+    /* More compact navigation in landscape */
+    .bottom-nav-landscape {
+      @apply h-12;
+    }
+    
+    /* Reduce header height in landscape */
+    .header-landscape {
+      @apply h-10;
+    }
+  }
+
+  /* ========================================
+   * Overflow Prevention Utilities
+   * ======================================== */
+  .overflow-safe {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+  }
+
+  .table-container-safe {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .chart-container-safe {
+    max-width: 100%;
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+@layer components {
+  /* KPI Card styles - with min-w-0 to prevent flex overflow */
+  .kpi-card {
+    @apply bg-card border border-border rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow duration-200 min-w-0 overflow-hidden w-full max-w-full;
+  }
+
+  .kpi-card-mint {
+    @apply kpi-card;
+    background: var(--gradient-mint);
+  }
+
+  .kpi-card-lavender {
+    @apply kpi-card;
+    background: var(--gradient-lavender);
+  }
+
+  .kpi-card-peach {
+    @apply kpi-card;
+    background: var(--gradient-peach);
+  }
+
+  .kpi-card-sky {
+    @apply kpi-card;
+    background: var(--gradient-sky);
+  }
+
+  /* Dashboard section - with overflow protection */
+  .dashboard-section {
+    @apply bg-card border border-border rounded-xl p-4 sm:p-6 shadow-sm;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  /* Table styles */
+  .data-table {
+    @apply w-full text-xs sm:text-sm;
+  }
+
+  .data-table th {
+    @apply text-left font-medium text-muted-foreground py-2 px-3 sm:py-3 sm:px-4 bg-muted/50 first:rounded-tl-lg last:rounded-tr-lg;
+  }
+
+  .data-table td {
+    @apply py-2 px-3 sm:py-3 sm:px-4 border-b border-border align-top;
+  }
+
+  .data-table tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .data-table tr:hover td {
+    @apply bg-muted/30;
+  }
+
+  /* Empty state */
+  .empty-state {
+    @apply flex flex-col items-center justify-center py-12 px-6 text-center;
+  }
+
+  .empty-state-icon {
+    @apply w-16 h-16 text-muted-foreground/40 mb-4;
+  }
+
+  /* Sidebar nav item */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors duration-150;
+  }
+
+  .nav-item-active {
+    @apply bg-sidebar-accent text-sidebar-accent-foreground;
+  }
+
+  /* Badge variants */
+  .badge-mint {
+    @apply bg-primary/10 text-primary border-primary/20;
+  }
+
+  .badge-lavender {
+    @apply bg-secondary text-secondary-foreground border-secondary;
+  }
+
+  .badge-peach {
+    @apply bg-accent text-accent-foreground border-accent;
+  }
+
+  .badge-success {
+    @apply bg-success/10 text-success border-success/20;
+  }
+
+  .badge-warning {
+    @apply bg-warning/10 text-warning-foreground border-warning/20;
+  }
+
+  .badge-destructive {
+    @apply bg-destructive/10 text-destructive border-destructive/20;
+  }
+
+  /* Heatmap cell */
+  .heatmap-cell {
+    @apply text-xs font-medium text-center py-2 px-1 rounded transition-colors;
+  }
+
+  /* Loading skeleton pulse */
+  .skeleton-pulse {
+    @apply animate-pulse bg-muted rounded;
+  }
+}
+
+@layer utilities {
+  /* App layout padding that respects safe-area + mobile keyboard */
+  .app-main-padding {
+    padding-top: calc(3.5rem + env(safe-area-inset-top));
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom) + env(keyboard-inset-height, 0px));
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  .page-scroll-padding {
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom) + env(keyboard-inset-height, 0px));
+  }
+
+  /* Notion-like focus */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background;
+  }
+
+  /* Gradient text */
+  .text-gradient-primary {
+    @apply bg-gradient-to-r from-primary to-info bg-clip-text text-transparent;
+  }
+
+  /* Smooth transitions */
+  .transition-smooth {
+    @apply transition-all duration-200 ease-in-out;
+  }
+}
+
+/* Shimmer animation for skeleton loading */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
